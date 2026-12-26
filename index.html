@@ -1,37 +1,466 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Interactive buyer presentation and modernisation concept for the Endurance 44 sailing yacht.">
-  <title>ENDURANCE 44 — A capable cruiser, thoughtfully upgraded</title>
-  <link rel="stylesheet" href="static/css/styles.css">
-  <link rel="icon" href="static/images/favicon.ico" type="image/ico">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101820">
+  <title>Steel Hull Restoration | Condition Review</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #101820;
+      --surface: #192630;
+      --surface-2: #223440;
+      --text: #edf3f5;
+      --muted: #a9bac2;
+      --line: #344955;
+      --accent: #e2a45b;
+      --shadow: 0 16px 42px rgba(0,0,0,.28);
+    }
+    body.light {
+      color-scheme: light;
+      --page: #f3f5f4;
+      --surface: #ffffff;
+      --surface-2: #e9efef;
+      --text: #1c2a30;
+      --muted: #586970;
+      --line: #d3dddd;
+      --accent: #9a5a18;
+      --shadow: 0 16px 42px rgba(22,42,50,.12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--page); color: var(--text);
+      font: 16px/1.6 system-ui, -apple-system, Segoe UI, sans-serif;
+      transition: background .2s ease, color .2s ease;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1180px, calc(100% - 40px)); margin: auto; }
+    header {
+      padding: 22px 0; border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .topline { display:flex; justify-content:space-between; align-items:center; gap:18px; }
+    .brand { font-size:.88rem; font-weight:800; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); }
+    button {
+      font: inherit; cursor:pointer; border:1px solid var(--line);
+      border-radius:999px; padding:9px 16px; color:var(--text);
+      background:var(--surface-2);
+    }
+    button:hover { border-color:var(--accent); }
+    .hero { padding: clamp(42px, 7vw, 82px) 0 50px; }
+    .eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:.16em; font-weight:800; font-size:.78rem; }
+    h1 { font-size:clamp(2.2rem, 5vw, 4.3rem); line-height:1.04; letter-spacing:-.045em; max-width:850px; margin:14px 0 20px; }
+    .intro { color:var(--muted); font-size:1.12rem; max-width:760px; }
+    .meta { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+    .pill { border:1px solid var(--line); border-radius:999px; padding:6px 12px; color:var(--muted); font-size:.88rem; }
+    section { padding:34px 0; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:18px; }
+    h2 { font-size:clamp(1.55rem, 3vw, 2.2rem); margin:0; letter-spacing:-.025em; }
+    h3 { margin:0 0 8px; }
+    .sub { color:var(--muted); margin:5px 0 0; }
+    .gallery { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
+    .photo-card {
+      overflow:hidden; padding:0; border-radius:14px; text-align:left;
+      background:var(--surface); border:1px solid var(--line);
+      box-shadow:var(--shadow); transition:transform .18s ease;
+    }
+    .photo-card:hover { transform:translateY(-3px); }
+    .photo-card img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; background:var(--surface-2); }
+    .photo-caption { display:block; padding:11px 13px 13px; font-size:.9rem; color:var(--muted); }
+    .placeholder-note { margin-top:14px; color:var(--muted); font-size:.9rem; }
+    .method-grid, .examples { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
+    .panel { padding:20px; border:1px solid var(--line); background:var(--surface); border-radius:14px; }
+    .utm-options { display:grid; gap:16px; margin-top:18px; }
+    .utm-option { display:grid; grid-template-columns:minmax(260px,.9fr) minmax(0,1.1fr); gap:20px; align-items:center; padding:16px; border:1px solid var(--line); background:var(--surface); border-radius:14px; box-shadow:var(--shadow); }
+    .utm-image-button { display:block; width:100%; padding:0; border:0; border-radius:9px; overflow:hidden; background:var(--surface-2); }
+    .utm-image-button img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; transition:transform .2s ease; }
+    .utm-image-button:hover img { transform:scale(1.025); }
+    .utm-option-copy h3 { margin:5px 0 8px; font-size:1.25rem; }
+    .utm-option-copy p, .utm-option-copy li { color:var(--muted); }
+    .utm-option-copy ul { padding-left:20px; margin:10px 0 14px; }
+    .utm-price { display:inline-flex; align-items:baseline; gap:8px; margin:6px 0; color:var(--accent); font-weight:850; }
+    .utm-price strong { font-size:clamp(2rem, 4vw, 2.8rem); line-height:1; letter-spacing:-.06em; }
+    .utm-price span { color:var(--muted); font-weight:600; }
+    .utm-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+    .utm-actions a { display:inline-block; padding:10px 16px; border:1px solid var(--accent); border-radius:999px; text-decoration:none; font-weight:750; }
+    .utm-actions a:first-child { color:var(--page); background:var(--accent); }
+    .utm-actions a:hover { filter:brightness(1.08); }
+    .utm-photo-hint { margin:7px 0 0; color:var(--muted); font-size:.82rem; text-align:center; }
+    .utm-disclaimer { padding:12px 15px; border-left:3px solid var(--accent); background:var(--surface-2); color:var(--muted); border-radius:0 9px 9px 0; font-size:.88rem; }
+    .step { color:var(--accent); font-weight:800; font-size:.8rem; letter-spacing:.12em; }
+    .panel p { color:var(--muted); margin:8px 0 0; }
+    .before-after { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .before-after img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; background:var(--surface-2); }
+    .ba-labels { display:flex; justify-content:space-between; color:var(--muted); font-size:.78rem; margin-top:6px; }
+    .notice { border-left:3px solid var(--accent); padding:14px 18px; background:var(--surface); color:var(--muted); border-radius:0 10px 10px 0; }
+    footer { border-top:1px solid var(--line); margin-top:36px; padding:28px 0 44px; color:var(--muted); font-size:.9rem; }
+    .modal {
+      position:fixed; inset:0; z-index:20; display:none; align-items:center; justify-content:center;
+      padding:28px; background:rgba(0,0,0,.88);
+    }
+    .modal.open { display:flex; }
+    .modal-content { position:relative; max-width:min(1100px, 94vw); max-height:90vh; display:flex; flex-direction:column; align-items:center; }
+    .modal img { display:block; max-width:100%; max-height:78vh; object-fit:contain; border-radius:8px; box-shadow:0 20px 70px #0008; }
+    .modal-caption { color:#f4f4f4; margin-top:10px; text-align:center; }
+    .modal-close {
+      position:fixed; top:18px; right:22px; width:46px; height:46px; padding:0;
+      border:1px solid #ffffff70; background:#18232ddd; color:white; font-size:1.6rem;
+    }
+    .modal-nav { display:flex; gap:10px; margin-top:12px; }
+    .modal-nav button { color:white; background:#18232ddd; border-color:#ffffff70; }
+    @media (max-width:850px) { .gallery { grid-template-columns:repeat(2,1fr); } .method-grid,.examples { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:560px) {
+      .wrap { width:min(100% - 28px, 1180px); }
+      .gallery,.method-grid,.examples { grid-template-columns:1fr; }
+      .utm-option { grid-template-columns:1fr; gap:14px; }
+      .section-head { align-items:start; flex-direction:column; }
+      .modal { padding:12px; }
+    }
+  </style>
 </head>
 <body>
-<header class="topbar"><a class="brand" href="#top">AtlaTecSol<span> / YACHT SALES PORTAL</span></a><nav><a href="#vessel">The vessel</a><a href="#gallery">Gallery</a><a href="#systems">Onboard systems</a><a href="#upgrade">Modernisation</a><a href="#budget">Budget</a></nav><a class="source-link" href="https://marine.atlatecsol.com/sell/sailboats/ENDURANCE-44-algarve-pt.html" target="_blank" rel="noopener">Original listing ↗</a></header>
-<main id="top">
-<section class="hero">All details on this page are true and correct as of December 2025.
-  <div class="hero-copy"><p class="eyebrow">1978 · STEEL BLUEWATER SAILING YACHT</p><h1>ENDURANCE<br><i>44</i></h1>
-  <p class="lede">A proven steel cruiser with meaningful autonomy — and a clear opportunity to bring its onboard intelligence into a new era.</p>
-  <div class="hero-actions"><a class="button light" href="#systems">Explore the boat</a><a class="text-link" href="#upgrade">Discover upgrade potential ↓</a></div>
-  <div class="price-line"><strong>€72,000</strong><span>Asking price shown in source listing · verify availability</span></div></div>
-  <div class="hero-art" role="img" aria-label="Stylised illustration of a classic steel ketch under sail"><div class="sun"></div><svg viewBox="0 0 760 470" aria-hidden="true"><path class="sea" d="M0 350 Q140 320 260 350 T520 345 T760 350 V470 H0Z"/><path class="hull" d="M100 340 L660 340 L595 395 Q390 425 170 390Z"/><path class="deck" d="M170 332 L595 332 L570 345 L185 345Z"/><path class="mast" d="M350 70 L357 340 M535 120 L539 340"/><path class="sail" d="M355 88 L355 310 L220 310Z"/><path class="sail sail2" d="M363 110 L363 308 L490 308Z"/><path class="sail" d="M540 132 L540 309 L455 309Z"/><path class="rig" d="M350 70 L185 340 M350 70 L600 340 M535 120 L430 340 M535 120 L660 340"/></svg><span class="art-caption">ILLUSTRATIVE VESSEL PROFILE · NOT A PHOTOGRAPH</span></div>
-</section>
-<section class="stats" id="vessel"><div><b>13.40 m</b><span>Length overall</span></div><div><b>4.00 m</b><span>Beam</span></div><div><b>2.10 m</b><span>Draft</span></div><div><b>13 t</b><span>Displacement</span></div><div><b>Steel</b><span>Hull & superstructure</span></div><div><b>82 hp</b><span>Perkins 4236</span></div></section>
-<section class="section gallery-section" id="gallery"><div class="section-head"><div><p class="eyebrow">ONBOARD & UNDER SAIL</p><h2>Endurance 44<br><i>photo gallery</i></h2></div><p>Browse the vessel photos. Select a thumbnail or use the arrows to move through the collection.</p></div><div class="gallery" aria-label="Endurance 44 photo gallery"><div class="gallery-thumbnails" id="gallery-thumbnails" aria-label="Choose a gallery image"></div><div class="gallery-viewer" id="gallery-viewer"><img id="gallery-preview" src="" alt="Endurance 44 photo"><button class="gallery-arrow gallery-previous" id="gallery-previous" type="button" aria-label="Previous image">&#10094;</button><button class="gallery-arrow gallery-next" id="gallery-next" type="button" aria-label="Next image">&#10095;</button><span class="gallery-counter" id="gallery-counter" aria-live="polite"></span></div></div></section>
-<section class="section intro"><div><p class="eyebrow">THE PLATFORM</p><h2>Built for distance.<br><i>Ready for insight.</i></h2></div><div><p>Designed by Peter Ibold and built in France, this 44-foot steel ketch combines substantial tankage, a refitted hull and a modernised energy installation. The opportunity is not to replace everything — it is to make the existing systems easier to understand, monitor and maintain.</p><p class="muted">All details on this page are true and correct as of December 2025.</p></div></section>
-<section class="section dark" id="systems"><div class="section-head"><div><p class="eyebrow">ONBOARD INVENTORY</p><h2>Explore the systems</h2></div><p class="muted">Select a category to inspect the equipment stated in the listing.</p></div>
-<div class="tabs" role="tablist"><button class="tab active" data-tab="navigation">Navigation</button><button class="tab" data-tab="electrical">Electrical & energy</button><button class="tab" data-tab="machinery">Machinery</button><button class="tab" data-tab="equipment">Deck & comfort</button></div>
-<div id="inventory" class="inventory" aria-live="polite"></div></section>
-<section class="section" id="upgrade"><div class="section-head"><div><p class="eyebrow">ATLA MODERNISATION CONCEPT</p><h2>Modernise the view.<br><i>Keep what works.</i></h2></div><p>Use a Raspberry Pi as the vessel's data hub, with protected ESP32 sensor nodes distributed around the boat. Existing Raymarine equipment remains the primary navigation and control layer.</p></div>
-<div class="architecture"><div class="node legacy"><small>EXISTING EQUIPMENT</small><b>Raymarine · Victron · Perkins</b><span>Read only, where supported</span></div><div class="connector">↓ isolated interfaces / gateways ↓</div><div class="node core"><small>ATLA DATA HUB</small><b>Raspberry Pi + Signal K</b><span>Dashboard · history · alerts · local Wi-Fi</span></div><div class="connector">↙ sensor data · local network ↘</div><div class="node-row"><div class="node"><small>ESP32 NODE 01</small><b>Tanks & bilges</b><span>Level · high-water · leak</span></div><div class="node"><small>ESP32 NODE 02</small><b>Engine trends</b><span>RPM · temperature · vibration</span></div><div class="node"><small>ESP32 NODE 03</small><b>Energy & environment</b><span>Battery telemetry · temperature</span></div></div></div>
-<div class="feature-grid"><article><span>01 / MONITOR</span><h3>One clear dashboard</h3><p>Battery state, solar yield, tank levels, bilge alarms and engine trends in a browser on the boat's local network.</p></article><article><span>02 / PRESERVE</span><h3>Respect proven equipment</h3><p>Read legacy data through correctly identified, isolated interfaces. No DIY steering, radar or safety-system control.</p></article><article><span>03 / ANTICIPATE</span><h3>Maintenance by trend</h3><p>Record repeatable engine and electrical measurements to spot changes before they become failures.</p></article></div>
-<div class="notice"><b>Engineering boundary</b><p>ESP32 GPIO must never be connected directly to 12/24 V, SeaTalk, NMEA or engine sender circuits. Use protected interfaces, fusing and isolation. Core navigation, VHF/DSC, AIS transmission, autopilot, bilge alarms and engine protection must remain independently functional.</p></div></section>
-<section class="section dark" id="budget"><div class="section-head"><div><p class="eyebrow">BUYER'S PLANNING TOOL</p><h2>What could upgrades cost?</h2></div><p>Indicative planning allowances in EUR, not quotations. Choose the work you want to explore; totals update instantly.</p></div>
-<div class="budget-layout"><div id="cost-list" class="cost-list"></div><aside class="estimate"><p class="eyebrow">SELECTED ESTIMATE</p><div class="total" id="total">€0</div><p class="muted">Indicative project range</p><div class="range"><span>Low estimate</span><b id="low">€0</b></div><div class="range"><span>High estimate</span><b id="high">€0</b></div><p class="small">VAT, haul-out, berth, major repairs, travel and contingency may be additional. Package overlaps should be removed in a formal quote.</p><button class="button light" id="copy-estimate">Copy estimate</button><span id="copy-status" class="small" aria-live="polite"></span></aside></div>
-<p class="muted small">Antifouling allowance assumes routine preparation on a 13.4 m vessel; steel-hull coating repairs, blasting and yard charges can increase cost. The listing dates antifouling to 2023. Have the hull and coating system inspected before selecting materials.</p></section>
-<section class="section final-cta"><p class="eyebrow">A SMARTER SECOND LIFE</p><h2>Make the boat's condition<br><i>visible to its next owner.</i></h2><p>ATLA can turn a pre-purchase equipment survey into a practical, staged modernisation plan — with a documented inventory, system diagram and buyer-ready upgrade options.</p><a class="button" href="sailboat-upgrades.md" download>Read the technical assessment ↓</a><a class="text-link" href="https://marine.atlatecsol.com/sell/sailboats/ENDURANCE-44-algarve-pt.html" target="_blank" rel="noopener">View source listing ↗</a></section>
-</main>
-<footer><span>ATLA · Technical services · Portugal</span><span>Independent concept presentation · Source particulars not guaranteed</span></footer>
-<script src="static/js/script.js"></script>
-</body></html>
+  <header>
+    <div class="wrap topline">
+      <div class="brand">Marine steelwork · Condition review</div>
+      <button id="themeToggle" type="button" aria-label="Switch to light theme">☀ Light theme</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="eyebrow">Steel hull restoration proposal</div>
+      <h1>Hull condition &amp; rust treatment plan</h1>
+      <p class="intro">
+        A visual review of the areas identified for rust removal, surface preparation
+        and protective coating. The photographs below document the current condition
+        and provide a shared reference for discussing the proposed work.
+      </p>
+      <div class="meta">
+        <span class="pill">Vessel: [Boat name]</span>
+        <span class="pill">Prepared for: [Owner name]</span>
+        <span class="pill">Prepared by: [Your name / company]</span>
+        <span class="pill">Date: [Insert date]</span>
+      </div>
+    </div>
+
+    <section id="condition">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">01 · Current condition</div>
+          <h2>Photographic inspection — Multiple areas</h2>
+          <p class="sub">Select any photograph to enlarge it. Click outside the image or use Close to return.</p>
+        </div>
+      </div>
+      <div class="gallery" id="problemGallery" aria-label="Twenty-six hull condition photographs"></div>
+
+    </section>
+
+    <section id="utm-survey">
+      <div class="eyebrow">02 · Hull thickness inspection</div>
+      <h2>Ultrasonic thickness measurement (UTM)</h2>
+      <p class="sub">Choose the coverage that suits the sale. Both options include a grid-referenced report with measured steel depths and a colour heatmap for easy reference.</p>
+      <div class="utm-options">
+        <article class="utm-option">
+          <div>
+            <button class="utm-image-button" type="button" data-utm-image="static/images/cta/utm-service-01.webp" data-utm-alt="Illustration of Option 1 hull UTM coverage" aria-label="Enlarge Option 1 UTM coverage image">
+              <img src="static/images/cta/utm-service-01.webp" alt="Option 1: UTM coverage from the waterline to the keel on both hull sides" loading="lazy">
+            </button>
+            <p class="utm-photo-hint">Select image to enlarge</p>
+          </div>
+          <div class="utm-option-copy">
+            <div class="eyebrow">Option 1 · Waterline to keel</div>
+            <h3>Port and starboard hull sides</h3>
+            <div class="utm-price"><strong>€425</strong><span>service price</span></div>
+            <p>Grid-based ultrasonic thickness checks from the waterline down to the bottom of the keel on both sides of the hull.</p>
+            <ul>
+              <li>Approximately 200–400 measurement points per side, subject to access and hull size.</li>
+              <li>Report with grid locations, measured depths in millimetres and a colour heatmap.</li>
+              <li>Summary of findings, observations and inspection limitations.</li>
+              <li>Approximately 1-2 days completion.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="utm-option">
+          <div>
+            <button class="utm-image-button" type="button" data-utm-image="static/images/cta/utm-service-02.webp" data-utm-alt="Illustration of Option 2 full-side hull UTM coverage" aria-label="Enlarge Option 2 UTM coverage image">
+              <img src="static/images/cta/utm-service-02.webp" alt="Option 2: Full-side UTM coverage from deck level to the bottom of the keel" loading="lazy">
+            </button>
+            <p class="utm-photo-hint">Select image to enlarge</p>
+          </div>
+          <div class="utm-option-copy">
+            <div class="eyebrow">Option 2 · Full side coverage</div>
+            <h3>Deck level to bottom of keel</h3>
+            <div class="utm-price"><strong>€740</strong><span>service price</span></div>
+            <p>Expanded grid-based ultrasonic thickness checks from deck level down to the bottom of the keel on the port and starboard sides.</p>
+            <ul>
+              <li>Approximately 400–500 measurement points per side, subject to access and hull size.</li>
+              <li>Report with grid locations, measured depths in millimetres and a colour heatmap.</li>
+              <li>Summary of findings, observations and inspection limitations.</li>
+              <li>Approximately 2-3 days completion.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+      <p class="utm-disclaimer">Measurements are taken at accessible, suitable points. This is a condition-screening report, not a valuation, guarantee of the vessel, or replacement for a full pre-purchase survey. Any concerning readings should be reviewed by a qualified marine surveyor.</p>
+      <div class="utm-actions">
+        <a href="#scope">Contact me by email or phone to discuss a UTM steel-depth inspection</a>
+      </div>
+    </section>
+
+    <section id="method">
+      <div class="eyebrow">03 · Proposed process</div>
+      <h2>Rust removal &amp; preparation method</h2>
+      <p class="sub">Final preparation and coating specifications should be confirmed after close inspection and in accordance with the selected coating manufacturer's data sheets.</p>
+      <div class="method-grid" style="margin-top:18px">
+        <article class="panel"><div class="step">STEP 01</div><h3>Inspect and mark</h3><p>Map affected areas, identify coating failure, pitting and corrosion scale. Check edges, welds, seams and areas where moisture may be trapped.</p></article>
+        <article class="panel"><div class="step">STEP 02</div><h3>Remove loose rust &amp; coating</h3><p>Use suitable mechanical preparation—such as scraping, wire brushing, grinding or abrasive blasting where appropriate—to remove loose material and corrosion products.</p></article>
+        <article class="panel"><div class="step">STEP 03</div><h3>Prepare the steel</h3><p>Feather sound coating edges, remove dust and residues, and achieve the specified surface profile and cleanliness. Assess deep pitting and any steel loss separately.</p></article>
+        <article class="panel"><div class="step">STEP 04</div><h3>Check conditions</h3><p>Confirm the steel is dry and that temperature, humidity and dew-point conditions meet the coating system requirements before application.</p></article>
+        <article class="panel"><div class="step">STEP 05</div><h3>Apply protective coating</h3><p>Apply the agreed primer and compatible build/topcoat system at the specified coverage and dry-film thickness, including stripe coats on edges and welds as required.</p></article>
+        <article class="panel"><div class="step">STEP 06</div><h3>Inspect completed work</h3><p>Check coverage, curing and dry-film thickness where specified. Record completed areas and identify any touch-ups before handover.</p></article>
+      </div>
+      <p class="notice" style="margin-top:18px">Important: corrosion can conceal significant section loss. Any suspect pitting, perforation, cracking or weakened plate should be assessed by a competent marine surveyor or qualified steelwork professional before coating. Paint does not restore lost steel strength.</p>
+    </section>
+
+    <section id="examples">
+      <div class="eyebrow">04 · Previous projects</div>
+      <h2>Before &amp; after examples</h2>
+      <p class="sub">Replace these sample image paths with photographs from your completed boat projects.</p>
+      <div class="examples" style="margin-top:18px">
+        <article class="panel">
+          <div class="before-after">
+            <img src="static/images/beaft/example-1-before.webp" alt="Example project 1 before treatment">
+            <img src="static/images/beaft/example-1-after.webp" alt="Example project 1 after treatment">
+          </div>
+          <div class="ba-labels"><span>Before</span><span>After</span></div>
+          <h3 style="margin-top:12px">Previous project 01</h3><p>[TOFUA, Portimao, steel rust removal and prep and paint coating]</p>
+        </article>
+        <article class="panel">
+          <div class="before-after">
+            <img src="static/images/beaft/example-2-before.webp" alt="Example project 2 before treatment">
+            <img src="static/images/beaft/example-2-after.webp" alt="Example project 2 after treatment">
+          </div>
+          <div class="ba-labels"><span>Before</span><span>After</span></div>
+          <h3 style="margin-top:12px">Previous project 02</h3><p>[TOFUA, Portimao, steel rust removal and prep and paint coating]</p>
+        </article>
+        <article class="panel">
+          <div class="before-after">
+            <img src="static/images/beaft/example-3-before.webp" alt="Example project 3 before treatment">
+            <img src="static/images/beaft/example-3-after.webp" alt="Example project 3 after treatment">
+          </div>
+          <div class="ba-labels"><span>Before</span><span>After</span></div>
+          <h3 style="margin-top:12px">Previous project 03</h3><p>[TOFUA, Portimao, steel rust removal and prep and paint coating]</p>
+        </article>
+        <article class="panel">
+          <div class="before-after">
+            <img src="static/images/beaft/example-4-before.webp" alt="Example project 4 before treatment">
+            <img src="static/images/beaft/example-4-after.webp" alt="Example project 4 after treatment">
+          </div>
+          <div class="ba-labels"><span>Before</span><span>After</span></div>
+          <h3 style="margin-top:12px">Previous project 04</h3><p>[TOFUA, Portimao, steel rust removal and prep and paint coating]</p>
+        </article>
+        <article class="panel">
+          <div class="before-after">
+            <img src="static/images/beaft/example-5-before.webp" alt="Example project 5 before treatment">
+            <img src="static/images/beaft/example-5-after.webp" alt="Example project 5 after treatment">
+          </div>
+          <div class="ba-labels"><span>Before</span><span>After</span></div>
+          <h3 style="margin-top:12px">Previous project 05</h3><p>[TOFUA, Portimao, steel rust removal and prep and paint coating]</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="scope">
+      <div class="eyebrow">05 · Next steps</div>
+      <h2>Scope confirmation</h2>
+      <div class="panel" style="margin-top:16px">
+        <p style="color:var(--muted);margin-top:0">Following review of the photographs, if you accept and confirm the work areas you wish me to do, and confirm coating products and colour, i can then provide an expected schedule and costs, before work begins.</p>
+        <p style="margin-bottom:0"><strong>Contact:</strong> Contact me usng the email i contacted you with.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">Prepared for discussion and quotation.</div></footer>
+
+  <div class="modal" id="photoModal" role="dialog" aria-modal="true" aria-label="Enlarged hull photograph">
+    <button class="modal-close" id="closeModal" type="button" aria-label="Close image">×</button>
+    <div class="modal-content">
+      <img id="modalImage" src="" alt="">
+      <div class="modal-caption" id="modalCaption"></div>
+      <div class="modal-nav">
+        <button id="prevPhoto" type="button">← Previous</button>
+        <button id="nextPhoto" type="button">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="utmImageModal" role="dialog" aria-modal="true" aria-label="Enlarged UTM service option image">
+    <button class="modal-close" id="closeUtmModal" type="button" aria-label="Close enlarged option image">×</button>
+    <div class="modal-content">
+      <img id="utmModalImage" src="" alt="">
+      <div class="modal-caption" id="utmModalCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    // Edit each title and note independently to describe the matching photo.
+    const photoTitles = [
+      "Anode Bolts and Brackets photo 01", // Photo 01
+      "Hull condition photo 02", // Photo 02
+      "Anode Bolts and Brackets photo 03", // Photo 03
+      "Hull condition photo 04", // Photo 04
+      "Hull condition photo 05", // Photo 05
+      "Deck condition photo 06", // Photo 06
+      "Hull condition photo 07", // Photo 07
+      "Hull condition photo 08", // Photo 08
+      "Hull condition photo 09", // Photo 09
+      "Solar Panel Frame Support condition photo 10", // Photo 10
+      "Solar Panel Frame Support photo 11", // Photo 11
+      "Deck condition photo 12", // Photo 12
+      "Main mast water ingress into holes photo 13", // Photo 13
+      "Base of Main Mast condition photo 14", // Photo 14
+      "Base of Main Mast condition photo 15", // Photo 15
+      "Hull condition photo 16", // Photo 16
+      "Hull condition photo 17", // Photo 17
+      "Hull condition photo 18", // Photo 18
+      "Hull condition photo 19", // Photo 19
+      "Hull condition photo 20", // Photo 20
+      "Anode Bolts and Brackets photo 21", // Photo 21
+      "Anode Bolts and Brackets photo 22", // Photo 22
+      "Hull condition photo 23", // Photo 23
+      "Hull condition photo 24", // Photo 24
+      "Solar Panel Frame Support photo 25", // Photo 25
+      "Instrument Panel photo 26"  // Photo 26
+    ];
+
+    const photoNotes = [
+      "Requires rust removal and preparation for painting rust inhibitor at least 3 coats.", // Photo 01
+      "Requires rust removal and preparation for painting rust inhibitor at least 3 coats.", // Photo 02
+      "Requires rust removal and preparation for painting rust inhibitor at least 3 coats.", // Photo 03
+      "Requires rust removal and preparation for painting rust inhibitor at least 3 coats.", // Photo 04
+      "Requires rust removal and preparation for painting rust inhibitor at least 3 coats.", // Photo 05
+      "Requires rust removal and preparation for painting rust inhibitor at least 3 coats.", // Photo 06
+      "Requires rust removal and preparation for painting rust inhibitor at least 3 coats.", // Photo 07
+      "Requires rust removal and preparation for painting rust inhibitor at least 3 coats.", // Photo 08
+      "Requires rust removal and preparation for painting rust inhibitor at least 3 coats.", // Photo 09
+      "Requires rust removal and preparation for painting rust inhibitor at least 3 coats.", // Photo 10
+      "Requires rust removal and preparation for painting rust inhibitor at least 3 coats.", // Photo 11
+      "Requires rust removal and preparation for painting rust inhibitor at least 3 coats.", // Photo 12
+      "Requires rust removal and preparation for painting rust inhibitor at least 3 coats.", // Photo 13
+      "Requires rust removal and preparation for painting rust inhibitor at least 3 coats.", // Photo 14
+      "Requires rust removal and preparation for painting rust inhibitor at least 3 coats.", // Photo 15
+      "Requires rust removal and preparation for painting rust inhibitor at least 3 coats.", // Photo 16
+      "Requires rust removal and preparation for painting rust inhibitor at least 3 coats.", // Photo 17
+      "Requires rust removal and preparation for painting rust inhibitor at least 3 coats.", // Photo 18
+      "Requires rust removal and preparation for painting rust inhibitor at least 3 coats.", // Photo 19
+      "Requires rust removal and preparation for painting rust inhibitor at least 3 coats.", // Photo 20
+      "Requires rust removal and preparation for painting rust inhibitor at least 3 coats.", // Photo 21
+      "Requires rust removal and preparation for painting rust inhibitor at least 3 coats.", // Photo 22
+      "Requires rust removal and preparation for painting rust inhibitor at least 3 coats.", // Photo 23
+      "Requires rust removal and preparation for painting rust inhibitor at least 3 coats.", // Photo 24
+      "Requires rust removal and preparation for painting rust inhibitor at least 3 coats.", // Photo 25
+      "Covers sunburnt and require maintenance or replacement."  // Photo 26
+    ];
+
+    const problemPhotos = Array.from({ length: 26 }, (_, index) => {
+      const number = String(index + 1).padStart(2, "0");
+      return {
+        src: `static/images/problem-${number}.webp`,
+        title: photoTitles[index],
+        note: photoNotes[index]
+      };
+    });
+
+    const gallery = document.getElementById("problemGallery");
+    const modal = document.getElementById("photoModal");
+    const modalImage = document.getElementById("modalImage");
+    const modalCaption = document.getElementById("modalCaption");
+    let activePhoto = 0;
+
+    problemPhotos.forEach((photo, index) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "photo-card";
+      card.setAttribute("aria-label", `Enlarge ${photo.title}`);
+      card.innerHTML = `
+        <img src="${photo.src}" alt="${photo.title}" loading="lazy"
+             onerror="this.style.opacity='.25'; this.alt='Add ${photo.src} to the images folder';">
+        <span class="photo-caption"><strong>${photo.title}</strong><br>${photo.note}</span>
+      `;
+      card.addEventListener("click", () => openPhoto(index));
+      gallery.appendChild(card);
+    });
+
+    function openPhoto(index) {
+      activePhoto = index;
+      const photo = problemPhotos[activePhoto];
+      modalImage.src = photo.src;
+      modalImage.alt = photo.title;
+      modalCaption.textContent = `${photo.title} — ${photo.note}`;
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      document.getElementById("closeModal").focus();
+    }
+    function closePhoto() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+      modalImage.src = "";
+    }
+    function movePhoto(direction) {
+      activePhoto = (activePhoto + direction + problemPhotos.length) % problemPhotos.length;
+      openPhoto(activePhoto);
+    }
+
+    document.getElementById("closeModal").addEventListener("click", closePhoto);
+    document.getElementById("prevPhoto").addEventListener("click", () => movePhoto(-1));
+    document.getElementById("nextPhoto").addEventListener("click", () => movePhoto(1));
+
+    // Clicking anywhere on the dark overlay closes the modal.
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closePhoto();
+    });
+    document.addEventListener("keydown", event => {
+      if (!modal.classList.contains("open")) return;
+      if (event.key === "Escape") closePhoto();
+      if (event.key === "ArrowRight") movePhoto(1);
+      if (event.key === "ArrowLeft") movePhoto(-1);
+    });
+
+    const utmImageModal = document.getElementById("utmImageModal");
+    const utmModalImage = document.getElementById("utmModalImage");
+    const utmModalCaption = document.getElementById("utmModalCaption");
+    const closeUtmModal = () => {
+      utmImageModal.classList.remove("open");
+      document.body.style.overflow = "";
+      utmModalImage.src = "";
+    };
+    document.querySelectorAll("[data-utm-image]").forEach(button => {
+      button.addEventListener("click", () => {
+        const image = button.querySelector("img");
+        utmModalImage.src = button.dataset.utmImage;
+        utmModalImage.alt = button.dataset.utmAlt;
+        utmModalCaption.textContent = image.alt;
+        utmImageModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+        document.getElementById("closeUtmModal").focus();
+      });
+    });
+    document.getElementById("closeUtmModal").addEventListener("click", closeUtmModal);
+    utmImageModal.addEventListener("click", event => {
+      if (event.target === utmImageModal) closeUtmModal();
+    });
+    document.addEventListener("keydown", event => {
+      if (utmImageModal.classList.contains("open") && event.key === "Escape") closeUtmModal();
+    });
+
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      const isLight = document.body.classList.toggle("light");
+      themeToggle.textContent = isLight ? "☾ Dark theme" : "☀ Light theme";
+      themeToggle.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+    });
+  </script>
+</body>
+</html>
